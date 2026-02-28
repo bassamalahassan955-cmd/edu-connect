@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>EduConnect - responsive learning</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* === RESPONSIVE NAVBAR === */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .logo-icon { font-size: 2rem; }
+        .logo-text {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            transition: all 0.3s;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #64748b;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #667eea;
+            background: #f1f5f9;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+        .user-name { font-weight: 600; color: #1e293b; }
+        .user-score { font-size: 0.8rem; color: #64748b; }
+
+        .btn-login, .btn-logout {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-login {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        .btn-logout {
+            background: #ef4444;
+            color: white;
+        }
+
+        /* mobile nav toggle (hidden by default) */
+        .mobile-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #4a5568;
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            padding: 6rem 2rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+        .section.active { display: block; }
+
+        /* HOME responsive grid */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            line-height: 1.2;
+            color: white;
+        }
+        .highlight {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn-primary, .btn-secondary {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        .hero-visual {
+            position: relative;
+            height: 300px;
+        }
+        .floating-card {
+            position: absolute;
+            background: white;
+            padding: 1rem 2rem;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .card-1 { top: 10%; left: 5%; animation: float 3s infinite; }
+        .card-2 { top: 40%; right: 5%; animation: float 3s infinite 0.5s; }
+        .card-3 { bottom: 10%; left: 15%; animation: float 3s infinite 1s; }
+        @keyframes float { 50% { transform: translateY(-15px); } }
+
+        /* Features & cards */
+        .features, .leaderboard-preview, .community-container, .resources-container {
+            background: white;
+            border-radius: 30px;
+            padding: clamp(2rem, 5vw, 4rem);
+            margin: 4rem 0;
+        }
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            background: #f8fafc;
+            border-radius: 20px;
+        }
+        .feature-icon { font-size: 3rem; margin-bottom: 1rem; }
+
+        /* leaderboard table responsive */
+        .leaderboard-table {
+            background: #f8fafc;
+            border-radius: 20px;
+            overflow-x: auto;
+        }
+        .leaderboard-row {
+            display: grid;
+            grid-template-columns: 80px 1fr 120px;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid #e2e8f0;
+            min-width: 300px;
+        }
+        .leaderboard-row.header { background: #1e293b; color: white; }
+
+        /* COMMUNITY section */
+        .discussion-form, .discussions-list { margin-bottom: 2rem; }
+        .input-field, .textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-family: inherit;
+        }
+        .discussion-card {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin-bottom: 1rem;
+        }
+
+        /* RESOURCES responsive */
+        .resources-categories {
+            display: flex;
+            gap: 0.8rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        .category-btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 30px;
+            background: #f1f5f9;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .category-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+        .file-card {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 16px;
+        }
+        .file-card-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .btn-file-action {
+            flex: 1 1 auto;
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+        .upload-section {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 2px dashed #cbd5e1;
+        }
+        .selected-files .file-item {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border-radius: 8px;
+            gap: 0.5rem;
+        }
+        .file-item-left {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        /* modals responsive */
+        .modal-content {
+            max-width: 90%;
+            margin: 5vh auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            width: 500px;
+        }
+        .modal-lg { width: 800px; max-width: 95%; }
+
+        /* responsive breakpoints */
+        @media screen and (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; gap: 2rem; }
+            .hero-visual { height: 250px; }
+            .floating-card { padding: 0.6rem 1.2rem; font-size: 0.9rem; }
+        }
+
+        @media screen and (max-width: 760px) {
+            .nav-container { padding: 0.8rem 1rem; }
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 80%;
+                height: 100vh;
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+                transition: left 0.3s ease;
+                gap: 1rem;
+                z-index: 999;
+            }
+            .nav-links.show { left: 0; }
+            .mobile-toggle {
+                display: block;
+                order: 3;
+            }
+            .nav-actions { order: 2; }
+            .user-info .user-name { font-size: 0.9rem; }
+            .user-info .user-score { font-size: 0.7rem; }
+        }
+
+        @media screen and (max-width: 500px) {
+            .btn-login, .btn-logout { padding: 0.4rem 1rem; font-size: 0.9rem; }
+            .logo-text { font-size: 1.3rem; }
+            .hero-buttons .btn-primary, .hero-buttons .btn-secondary {
+                width: 100%;
+                text-align: center;
+            }
+            .floating-card { white-space: normal; word-break: keep-all; }
+            .leaderboard-row { grid-template-columns: 50px 1fr 80px; padding: 0.8rem; }
+            .resources-categories .category-btn { flex: 1 1 calc(50% - 0.8rem); text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar with mobile toggle -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="navigateTo('home')">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">EduConnect</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a class="nav-link active" onclick="navigateTo('home');toggleMobileMenu()">Home</a></li>
+                <li><a class="nav-link" onclick="navigateTo('community');toggleMobileMenu()">Community</a></li>
+                <li><a class="nav-link" onclick="navigateTo('resources');toggleMobileMenu()">Resources</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="user-info" id="userInfo">
+                    <span class="user-name" id="userName">Guest</span>
+                    <span class="user-score" id="userScore">0 pts</span>
+                </div>
+                <button class="btn-login" id="loginBtn" onclick="toggleAuthModal()">Login</button>
+                <button class="btn-logout" id="logoutBtn" onclick="logout()" style="display: none;">Logout</button>
+            </div>
+            <div class="mobile-toggle" onclick="toggleMobileMenu()">☰</div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Learn Programming <span class="highlight">Together</span></h1>
+                <p class="hero-subtitle">Interactive platform connecting learners – code, collaborate, grow.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="navigateTo('community')">Join Community</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-card card-1"><span class="card-icon">💬</span><span>Discuss</span></div>
+                <div class="floating-card card-2"><span class="card-icon">📚</span><span>Learn</span></div>
+                <div class="floating-card card-3"><span class="card-icon">🏆</span><span>Compete</span></div>
+            </div>
+        </div>
+
+        <div class="features">
+            <h2 class="section-title">Why EduConnect?</h2>
+            <div class="features-grid">
+                <div class="feature-card"><div class="feature-icon">👥</div><h3>Community</h3><p>Share ideas, ask questions.</p></div>
+                <div class="feature-card"><div class="feature-icon">📚</div><h3>Resources</h3><p>Curated lessons & references.</p></div>
+                <div class="feature-card"><div class="feature-icon">📊</div><h3>Progress</h3><p>Track scores & leaderboard.</p></div>
+            </div>
+        </div>
+
+        <div class="leaderboard-preview">
+            <h2 class="section-title">Top Learners</h2>
+            <div class="leaderboard-table" id="homeLeaderboard">
+                <div class="leaderboard-row header"><span>Rank</span><span>Name</span><span>Points</span></div>
+                <div class="leaderboard-row"><span class="rank">1</span><span>Ahmed Hassan</span><span class="points">1250 pts</span></div>
+                <div class="leaderboard-row"><span class="rank">2</span><span>Mariam Ali</span><span class="points">980 pts</span></div>
+                <div class="leaderboard-row"><span class="rank">3</span><span>Omar Khaled</span><span class="points">820 pts</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community" class="section">
+        <div class="section-header">
+            <h1 class="section-title">Community</h1>
+            <p class="section-subtitle">Connect, share, learn together</p>
+        </div>
+        <div class="community-container">
+            <div class="discussion-form">
+                <h3>Start a Discussion</h3>
+                <div class="form-group"><input type="text" id="discussionTitle" placeholder="Discussion title..." class="input-field"></div>
+                <div class="form-group"><textarea id="discussionContent" placeholder="Share your thoughts..." class="input-field textarea"></textarea></div>
+                <button class="btn-primary" onclick="createDiscussion()">Post Discussion</button>
+            </div>
+            <div class="discussions-list" id="discussionsList">
+                <div class="discussion-card"><h3 class="discussion-title">How to start with JavaScript?</h3><div class="discussion-meta"><span>By Ahmed</span><span>2h ago</span></div><p>Any recommendations for beginners?</p></div>
+                <div class="discussion-card"><h3 class="discussion-title">Best React resources</h3><div class="discussion-meta"><span>By Mariam</span><span>5h ago</span></div><p>What are the best tutorials?</p></div>
+                <div class="discussion-card"><h3 class="discussion-title">Coding interview tips</h3><div class="discussion-meta"><span>By Omar</span><span>1d ago</span></div><p>Share your experience.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="section">
+        <div class="section-header">
+            <h1 class="section-title">Resources</h1>
+            <p class="section-subtitle">Learn with curated lessons and references</p>
+        </div>
+        <div class="resources-container">
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt upload-icon" style="font-size:3rem; color:#667eea;"></i>
+                    <h3>Drag & Drop Files</h3>
+                    <p>or</p>
+                    <button class="btn-upload" onclick="document.getElementById('fileInput').click()"><i class="fas fa-folder-open"></i> Browse</button>
+                    <input type="file" id="fileInput" multiple style="display:none;" onchange="handleFileSelect(this.files)">
+                    <p class="upload-hint">PDF, PPT, DOC, Images (max 50MB)</p>
+                </div>
+                <div class="upload-progress" id="uploadProgress" style="display:none;">
+                    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+                    <p id="progressStatus">Uploading...</p>
+                </div>
+                <div class="selected-files" id="selectedFiles"></div>
+            </div>
+
+            <div class="resources-categories">
+                <button class="category-btn active" data-category="all">All</button>
+                <button class="category-btn" data-category="document">📄 Docs</button>
+                <button class="category-btn" data-category="presentation">📊 Slides</button>
+                <button class="category-btn" data-category="image">🖼️ Images</button>
+                <button class="category-btn" data-category="archive">📦 Archives</button>
+            </div>
+
+            <div class="resources-grid" id="resourcesGrid"></div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <div class="modal" id="authModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:2000;">
+        <div class="modal-content">
+            <span class="modal-close" style="float:right; font-size:2rem; cursor:pointer;" onclick="toggleAuthModal()">&times;</span>
+            <h2>Welcome</h2>
+            <p>Enter your name</p>
+            <input type="text" id="usernameInput" placeholder="Your name..." class="input-field">
+            <button class="btn-primary" onclick="login()" style="margin-top:1rem;">Get Started</button>
+        </div>
+    </div>
+
+    <div class="modal" id="filePreviewModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:2000;">
+        <div class="modal-content modal-lg">
+            <span class="modal-close" style="float:right; font-size:2rem; cursor:pointer;" onclick="closeFilePreview()">&times;</span>
+            <div id="filePreviewContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            document.getElementById('navLinks').classList.toggle('show');
+        }
+
+        // Navigation
+        function navigateTo(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.textContent.toLowerCase().includes(sectionId)) link.classList.add('active');
+            });
+            // close mobile menu if open
+            document.getElementById('navLinks').classList.remove('show');
+        }
+
+        // Auth
+        function toggleAuthModal() {
+            const modal = document.getElementById('authModal');
+            modal.style.display = modal.style.display === 'block' ? 'none' : 'block';
+        }
+        function login() {
+            const name = document.getElementById('usernameInput').value.trim();
+            if(name) {
+                document.getElementById('userName').textContent = name;
+                document.getElementById('loginBtn').style.display = 'none';
+                document.getElementById('logoutBtn').style.display = 'block';
+                toggleAuthModal();
+            } else alert('Enter name');
+        }
+        function logout() {
+            document.getElementById('userName').textContent = 'Guest';
+            document.getElementById('loginBtn').style.display = 'block';
+            document.getElementById('logoutBtn').style.display = 'none';
+        }
+
+        // Discussion
+        function createDiscussion() {
+            const title = document.getElementById('discussionTitle').value.trim();
+            const content = document.getElementById('discussionContent').value.trim();
+            if(title && content) {
+                alert('Discussion posted (demo)');
+                document.getElementById('discussionTitle').value = '';
+                document.getElementById('discussionContent').value = '';
+            } else alert('Fill both fields');
+        }
+
+        // FILE UPLOAD & RESOURCES (simplified persistent demo)
+        let uploadedFiles = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadFiles();
+            initDragAndDrop();
+            // category listeners
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    displayResources(this.dataset.category);
+                });
+            });
+        });
+
+        function initDragAndDrop() {
+            const area = document.getElementById('uploadArea');
+            if(!area) return;
+            area.addEventListener('dragover', (e) => e.preventDefault());
+            area.addEventListener('drop', (e) => {
+                e.preventDefault();
+                handleFileSelect(e.dataTransfer.files);
+            });
+        }
+
+        function handleFileSelect(files) {
+            if(!files.length) return;
+            document.getElementById('uploadProgress').style.display = 'block';
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 20;
+                document.getElementById('progressFill').style.width = progress+'%';
+                if(progress >= 100) {
+                    clearInterval(interval);
+                    document.getElementById('progressStatus').innerText = 'Complete!';
+                    Array.from(files).forEach(file => {
+                        if(file.size <= 50*1024*1024) addFileToDemo(file);
+                        else alert(file.name+' too large');
+                    });
+                    setTimeout(() => {
+                        document.getElementById('uploadProgress').style.display = 'none';
+                        document.getElementById('progressFill').style.width = '0%';
+                        document.getElementById('progressStatus').innerText = 'Uploading...';
+                    }, 800);
+                }
+            }, 100);
+        }
+
+        function addFileToDemo(file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const fileData = {
+                    id: Date.now()+Math.random(),
+                    name: file.name,
+                    type: file.type,
+                    category: getCategory(file.name),
+                    size: file.size,
+                    content: e.target.result,
+                    uploadDate: new Date().toISOString(),
+                    uploadedBy: document.getElementById('userName').innerText
+                };
+                uploadedFiles.push(fileData);
+                localStorage.setItem('educonnect_files', JSON.stringify(uploadedFiles));
+                displayResources('all');
+                showSelectedFile(file.name);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function showSelectedFile(name) {
+            let container = document.getElementById('selectedFiles');
+            let div = document.createElement('div');
+            div.className = 'file-item';
+            div.innerHTML = `<span>📄 ${name}</span><button class="file-remove" onclick="this.parentElement.remove()">✖</button>`;
+            container.appendChild(div);
+        }
+
+        function getCategory(name) {
+            let ext = name.split('.').pop().toLowerCase();
+            if(['jpg','jpeg','png','gif','svg'].includes(ext)) return 'image';
+            if(['ppt','pptx'].includes(ext)) return 'presentation';
+            if(['zip','rar','7z'].includes(ext)) return 'archive';
+            return 'document';
+        }
+
+        function loadFiles() {
+            let saved = localStorage.getItem('educonnect_files');
+            if(saved) uploadedFiles = JSON.parse(saved);
+            displayResources('all');
+        }
+
+        function displayResources(cat = 'all') {
+            let grid = document.getElementById('resourcesGrid');
+            if(!grid) return;
+            let filtered = cat === 'all' ? uploadedFiles : uploadedFiles.filter(f => f.category === cat);
+            if(filtered.length===0) {
+                grid.innerHTML = '<p style="grid-column:1/-1; text-align:center;">No files</p>';
+                return;
+            }
+            grid.innerHTML = filtered.map(f => `
+                <div class="file-card">
+                    <div class="file-card-icon"><i class="fas fa-file"></i></div>
+                    <h4 class="file-card-title">${f.name.slice(0,20)}</h4>
+                    <div class="file-card-meta"><span>${(f.size/1024).toFixed(1)} KB</span><span class="file-badge">${f.category}</span></div>
+                    <div class="file-card-actions">
+                        <button class="btn-file-action" onclick="previewFile('${f.id}')"><i class="fas fa-eye"></i> Preview</button>
+                        <button class="btn-file-action" onclick="downloadFile('${f.id}')"><i class="fas fa-download"></i> Down</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function previewFile(id) {
+            let file = uploadedFiles.find(f => f.id == id);
+            if(!file) return;
+            let preview = document.getElementById('filePreviewContent');
+            if(file.category === 'image') preview.innerHTML = `<img src="${file.content}" style="max-width:100%; border-radius:8px;"><p>${file.name}</p>`;
+            else preview.innerHTML = `<p><strong>${file.name}</strong><br>Type: ${file.type || 'unknown'}<br>Uploaded by: ${file.uploadedBy}</p>`;
+            document.getElementById('filePreviewModal').style.display = 'block';
+        }
+        function closeFilePreview() { document.getElementById('filePreviewModal').style.display = 'none'; }
+        function downloadFile(id) {
+            let file = uploadedFiles.find(f => f.id == id);
+            if(file) {
+                let a = document.createElement('a');
+                a.href = file.content;
+                a.download = file.name;
+                a.click();
+            }
+        }
+
+        // close modal on outside click
+        window.onclick = (e) => {
+            if(e.target.classList.contains('modal')) e.target.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
